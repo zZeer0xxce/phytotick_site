@@ -1,53 +1,178 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d12">
-<meta name="description" content="PhytoTick — приложение для распознавания комнатных растений и ухода за ними.">
-<title>PhytoTick — забота о растениях</title>
-<link rel="shortcut icon" href="images/favicon-phytotick.svg" type="image/x-icon">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#090d12;--panel:#101a17;--line:#293a33;--text:#edf5f1;--muted:#91a19a;--mint:#7cf7c5;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);background-image:radial-gradient(ellipse at 75% 8%,#16432e55,transparent 36%),radial-gradient(ellipse at 8% 55%,#153b3150,transparent 35%)}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
-.logo{font:500 17px var(--mono);letter-spacing:-1px}.logo b{color:var(--mint)}nav{display:flex;gap:27px;color:var(--muted);font-size:12px}nav a:hover{color:var(--mint)}
-.button{border:1px solid #7cf7c555;background:#7cf7c510;color:var(--mint);padding:11px 16px;border-radius:8px;font-size:12px;font-weight:700;display:inline-flex;gap:9px;transition:.2s}.button:hover{transform:translateY(-2px);border-color:var(--mint)}.primary{background:var(--mint);color:#08120f;border-color:var(--mint)}.secondary{color:var(--text);border-color:var(--line);background:#ffffff05}
-.eyebrow,.kicker{font:11px var(--mono);color:var(--mint);letter-spacing:1.5px}.eyebrow{display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
-.hero{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;padding:75px 0 90px}
-h1{font-size:clamp(49px,6vw,74px);line-height:1.04;letter-spacing:-4px;margin:22px 0;font-weight:800}h1 span{color:var(--mint)}.lead{max-width:510px;color:var(--muted);font-size:15px;line-height:1.9}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.meta{display:flex;gap:22px;margin-top:40px;color:var(--muted);font:10px var(--mono);flex-wrap:wrap}.meta span:before{content:"✳";color:var(--mint);margin-right:8px}
-.visual{position:relative;min-height:420px;display:grid;place-items:center}.orbit{position:absolute;width:350px;height:350px;border:1px solid #7cf7c522;border-radius:50%;box-shadow:0 0 90px #7cf7c50b,inset 0 0 70px #7cf7c508}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #7cf7c51c;border-radius:50%;inset:28px}.orbit:after{inset:62px}
-.plant{position:relative;width:290px;border:1px solid #385348;border-radius:17px;background:linear-gradient(150deg,#172820f5,#0d1714f5);padding:18px;box-shadow:0 30px 90px #0009;transform:rotate(-3deg)}
-.photo{height:215px;border-radius:11px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 78%,#365f3b,#1b3b2a 48%,#101e19 78%)}.leaf{font-size:112px;filter:drop-shadow(0 12px 16px #0008);transform:rotate(-17deg)}.scan{position:absolute;inset:15px;border:1px solid #7cf7c566;border-radius:8px}.scan:before{content:"";position:absolute;top:-1px;left:-1px;width:22px;height:22px;border-top:2px solid var(--mint);border-left:2px solid var(--mint)}.scan:after{content:"";position:absolute;bottom:-1px;right:-1px;width:22px;height:22px;border-bottom:2px solid var(--mint);border-right:2px solid var(--mint)}
-.plant-info{display:flex;justify-content:space-between;align-items:center;padding:15px 2px 4px}.plant-info strong{font-size:15px}.plant-info small{display:block;color:var(--muted);font:10px var(--mono);margin-top:5px}.health{font:9px var(--mono);color:var(--mint);border:1px solid #7cf7c544;border-radius:30px;padding:6px 8px}
-.chip{position:absolute;border:1px solid #375044;background:#0e1915ed;border-radius:9px;padding:11px 13px;font:10px var(--mono);color:#c8d8ce;box-shadow:0 12px 30px #0005}.chip b{color:var(--mint);font-weight:500}.chip-a{top:48px;right:-5px}.chip-b{bottom:43px;left:-10px}
-section{padding:70px 0}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:27px}.head h2{font-size:34px;letter-spacing:-1.5px;margin:9px 0 0}.note{font-size:11px;color:var(--muted)}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:linear-gradient(145deg,#121d19,#0d1513);border:1px solid var(--line);border-radius:13px;padding:23px;min-height:205px;transition:.2s}.feature:hover{transform:translateY(-4px);border-color:#7cf7c566}.ico{width:42px;height:42px;border:1px solid #7cf7c533;background:#7cf7c509;border-radius:10px;display:grid;place-items:center;color:var(--mint);font-size:19px}.feature h3{font-size:16px;margin:20px 0 8px}.feature p,.copy{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step,.status{border:1px solid var(--line);border-radius:12px;padding:19px;background:#101813a8}.num{font:11px var(--mono);color:var(--mint)}.step h3{font-size:14px;margin:17px 0 7px}.step p{font-size:10px;color:var(--muted);line-height:1.7;margin:0}
-.tech{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.stack{display:flex;flex-wrap:wrap;gap:9px}.stack span{border:1px solid var(--line);border-radius:7px;padding:9px 12px;color:#bfd0c5;font:10px var(--mono);background:#ffffff04}
-.status{padding:24px;background:linear-gradient(110deg,#14271e,#101720)}.status-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #ffffff0c;font-size:11px}.status-row:last-child{border:0}.status-row span:first-child{color:var(--muted)}.status-row span:last-child{color:var(--mint);font-family:var(--mono)}
-.cta{border:1px solid #7cf7c533;border-radius:14px;padding:34px;background:linear-gradient(110deg,#13271e,#101720);display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font-size:27px;letter-spacing:-1px;margin:8px 0}.cta p{color:var(--muted);font-size:11px;margin:0}
-footer{padding:28px 0;border-top:1px solid #ffffff10;color:#718078;font:10px var(--mono);display:flex;justify-content:space-between}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding:65px 0}.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.tech{grid-template-columns:1fr;gap:20px}}
-@media(max-width:560px){.wrap{width:calc(100% - 30px)}header{height:68px}nav{display:none}.hero{padding:55px 0}.hero h1{letter-spacing:-2.5px}.visual{transform:scale(.88);margin:-15px -20px}.features,.steps{grid-template-columns:1fr}.head{align-items:start;flex-direction:column;gap:9px}.head h2{font-size:29px}.cta{align-items:flex-start;flex-direction:column}footer{gap:12px;flex-direction:column}}
-</style></head><body><div class="wrap">
-<header><a class="logo" href="#">Phyto<span style="color:var(--mint)">Tick</span><b>.</b></a><nav><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#tech">Технологии</a><a href="#status">Статус</a></nav><a class="button" href="#status">О проекте ↗</a></header>
-<main>
-<section class="hero"><div><div class="eyebrow"><i class="dot"></i> SMART PLANT CARE / ANDROID</div><h1>Растения.<br>Понимать —<br><span>заботиться.</span></h1><p class="lead">PhytoTick — мобильное приложение, которое помогает узнавать комнатные растения и не забывать об уходе за ними. Меньше догадок — больше здоровой зелени.</p><div class="actions"><a class="button primary" href="#features">Возможности ↓</a><a class="button secondary" href="#status">Следить за разработкой ↗</a></div><div class="meta"><span>Распознавание растений</span><span>Уход и напоминания</span><span>Android</span></div></div>
-<div class="visual"><div class="orbit"></div><div class="plant"><div class="photo"><div class="leaf">🌿</div><div class="scan"></div></div><div class="plant-info"><div><strong>Монстера</strong><small>MONSTERA DELICIOSA</small></div><span class="health">● HEALTHY</span></div></div><div class="chip chip-a">SCAN STATUS<br><b>Plant identified ✓</b></div><div class="chip chip-b">NEXT WATERING<br><b>In 2 days · 09:00</b></div></div></section>
-<section id="features"><div class="head"><div><div class="kicker">01 / FEATURES</div><h2>Всё для ухода в одном месте</h2></div><div class="note">Основные возможности приложения</div></div><div class="features">
-<article class="feature"><div class="ico">⌕</div><h3>Распознавание</h3><p>Определи растение по фотографии с помощью камеры и сервиса распознавания.</p></article>
-<article class="feature"><div class="ico">▤</div><h3>Личная коллекция</h3><p>Добавляй растения в свой каталог, сохраняй информацию и управляй карточками.</p></article>
-<article class="feature"><div class="ico">◷</div><h3>Напоминания</h3><p>Планируй полив и подкормку, чтобы важные дела по уходу не терялись.</p></article>
-<article class="feature"><div class="ico">⌁</div><h3>Дневник ухода</h3><p>Записывай события и наблюдай за историей ухода за каждым растением.</p></article>
-<article class="feature"><div class="ico">✳</div><h3>Полезная информация</h3><p>Получай справочные сведения о растениях из внешних информационных источников.</p></article>
-<article class="feature"><div class="ico">☼</div><h3>Условия вокруг</h3><p>В перспективе — дополнительная информация о погоде и окружающих условиях.</p></article>
-</div></section>
-<section id="how"><div class="head"><div><div class="kicker">02 / HOW IT WORKS</div><h2>От фото до заботы</h2></div></div><div class="steps">
-<article class="step"><div class="num">STEP_01</div><h3>Сфотографируй</h3><p>Наведи камеру на растение и сделай снимок.</p></article><article class="step"><div class="num">STEP_02</div><h3>Узнай</h3><p>Получи результат распознавания и полезную информацию.</p></article><article class="step"><div class="num">STEP_03</div><h3>Добавь</h3><p>Сохрани растение в личную коллекцию.</p></article><article class="step"><div class="num">STEP_04</div><h3>Ухаживай</h3><p>Веди дневник и следи за напоминаниями.</p></article>
-</div></section>
-<section id="tech"><div class="head"><div><div class="kicker">03 / TECHNOLOGY</div><h2>Что под капотом</h2></div></div><div class="tech"><p class="copy">PhytoTick создаётся как Android-приложение с разделением ответственности между слоями. Архитектура проекта строится вокруг понятной структуры, чтобы приложение было удобно развивать, тестировать и поддерживать.</p><div><div class="kicker" style="margin-bottom:13px">PLANNED STACK</div><div class="stack"><span>Kotlin</span><span>Android</span><span>Jetpack</span><span>Clean Architecture</span><span>MVVM / MVI</span><span>REST API</span><span>Room</span><span>Backend</span><span>Camera</span></div></div></div></section>
-<section id="status"><div class="head"><div><div class="kicker">04 / DEVELOPMENT</div><h2>Проект в разработке</h2></div></div><div class="status"><div class="status-row"><span>Текущий статус</span><span>● IN DEVELOPMENT</span></div><div class="status-row"><span>Платформа</span><span>ANDROID</span></div><div class="status-row"><span>Версия</span><span>PRE-RELEASE</span></div><div class="status-row"><span>Публичная загрузка</span><span>NOT AVAILABLE YET</span></div></div></section>
-<section><div class="cta"><div><div class="kicker">GROW WITH PHYTOTICK</div><h2>Скоро здесь будет больше.</h2><p>Следи за развитием проекта — новые функции и релизы появятся на этой странице.</p></div><a class="button primary" href="https://myfkalka.ru" target="_blank" rel="noopener">Сайт разработчика ↗</a></div></section>
-</main><footer><span>© 2026 PhytoTick · An independent project</span><span>MADE WITH CARE FOR PLANTS</span></footer>
-</div></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="PhytoTick — Android-приложение для распознавания комнатных растений по фото и ухода за ними. Скачай первый релиз.">
+  <title>PhytoTick — забота о растениях</title>
+  <link rel="shortcut icon" href="images/favicon-phytotick.svg" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+  <div class="loader" id="loader" aria-hidden="true"><div class="loader-orbit"><i></i><i></i><i></i><div class="loader-mark"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15z" fill="currentColor"/><path d="M5 19L13 11" stroke="#090d12" stroke-width="1.6" stroke-linecap="round"/></svg></div></div><span>PHYTOTICK</span></div>
+  <div class="progress-bar" id="scrollBar"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav container">
+      <a class="brand" href="#top" aria-label="PhytoTick — на главную">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15z" fill="currentColor"/><path d="M5 19L13 11" stroke="#090d12" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span>PHYTOTICK</span>
+      </a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню"><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как работает</a>
+        <a href="#tech">Технологии</a>
+        <a href="#roadmap">Разработка</a>
+        <a href="#download">Скачать</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><span class="sun">☼</span></button>
+        <a class="nav-cta" href="https://github.com/zZeer0xxce/PhytoTick/releases/latest" data-download>Скачать <span>↓</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <canvas class="orbit-canvas" id="orbitCanvas" aria-hidden="true"></canvas>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse-dot"></span> SMART PLANT CARE · ANDROID</div>
+        <h1>Растения.<br>Понимать —<br><span>заботиться.</span></h1>
+        <p class="hero-description">PhytoTick — мобильное приложение, которое помогает узнавать комнатные растения по фото и не забывать об уходе за ними. Меньше догадок — больше здоровой зелени.</p>
+        <div class="hero-actions">
+          <a class="button button-primary dl-btn" href="https://github.com/zZeer0xxce/PhytoTick/releases/latest" data-download><span class="dl-label">Скачать APK</span><span class="dl-ico">↓</span><i class="dl-bar"></i></a>
+          <a class="button button-ghost" href="https://github.com/zZeer0xxce/PhytoTick" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        </div>
+        <div class="hero-note"><span>✳</span> Android 10+ · <b data-rel-version>v1.0.0</b> · подписанный APK</div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ph-top"><span>9:41</span><span>PhytoTick</span></div>
+            <div class="viewfinder">
+              <svg class="vf-leaf" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3e8f58"/><stop offset="1" stop-color="#1b4a33"/></linearGradient></defs><path d="M100 188C44 160 18 108 34 62c10-28 40-40 66-18 26-22 56-10 66 18 16 46-10 98-66 126z" fill="url(#lg)"/><path d="M100 184V40M100 150c-18-6-30-18-38-34M100 150c18-6 30-18 38-34M100 112c-14-4-24-14-30-28M100 112c14-4 24-14 30-28" stroke="#9af2c6" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <div class="scan-frame"></div><div class="scan-line"></div>
+            </div>
+            <div class="ph-sheet"><div><strong>Монстера</strong><small>MONSTERA DELICIOSA</small></div><span class="health">● HEALTHY</span></div>
+            <div class="ph-bar"><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="pt-chip chip-a">SCAN STATUS<br><b>Plant identified ✓</b></div>
+        <div class="pt-chip chip-b">NEXT WATERING<br><b>In 2 days · 09:00</b></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="PhytoTick">
+      <div class="ticker-track">
+        <div class="ticker-group"><span>РАСПОЗНАВАНИЕ</span><b>✳</b><span>КОЛЛЕКЦИЯ</span><b>✳</b><span>УХОД</span><b>✳</b><span>РАСПИСАНИЕ</span><b>✳</b><span>ANDROID</span><b>✳</b><span>KOTLIN</span><b>✳</b></div>
+        <div class="ticker-group" aria-hidden="true"><span>РАСПОЗНАВАНИЕ</span><b>✳</b><span>КОЛЛЕКЦИЯ</span><b>✳</b><span>УХОД</span><b>✳</b><span>РАСПИСАНИЕ</span><b>✳</b><span>ANDROID</span><b>✳</b><span>KOTLIN</span><b>✳</b></div>
+      </div>
+    </section>
+
+    <section class="manifesto container" aria-label="О проекте"><p class="manifesto-text" id="manifesto">Растения не умеют сказать, что им нужно. PhytoTick помогает это понять: узнаёт вид по фотографии, подсказывает, как ухаживать, и хранит всё в твоей личной коллекции.</p></section>
+
+    <section class="section container" id="features">
+      <div class="section-heading reveal"><div><div class="eyebrow">01 / ВОЗМОЖНОСТИ</div><h2>Всё для ухода<br><span>в одном месте.</span></h2></div><p>Основные возможности приложения — от первой фотографии до расписания ухода.</p></div>
+      <div class="pt-features">
+        <article class="feature-card reveal"><div class="feature-icon">⌕</div><span class="feature-number">01 / SCAN</span><h3>Распознавание</h3><p>Сфотографируй растение или выбери снимок из галереи — вид определит Pl@ntNet. Научные и обычные названия на экране.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">▤</div><span class="feature-number">02 / COLLECTION</span><h3>Личная коллекция</h3><p>Добавляй растения, сохраняй фотографии и смотри информацию о каждом в собственном каталоге.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">✳</div><span class="feature-number">03 / CARE</span><h3>Рекомендации по уходу</h3><p>Справка по поливу, освещению и условиям содержания через Perenual. Результаты могут содержать неточности.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">◷</div><span class="feature-number">04 / SCHEDULE</span><h3>Расписание ухода</h3><p>Записи и расписания ухода хранятся на сервере, чтобы важные дела не терялись.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">⌁</div><span class="feature-number">05 / ACCOUNT</span><h3>Вход через аккаунт</h3><p>Firebase Authentication и проверка токена на сервере — данные доступны только тебе.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">◐</div><span class="feature-number">06 / LANGUAGE</span><h3>Русский и English</h3><p>Частичная поддержка двух языков и перевод описаний растений через Google ML Kit.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="how">
+      <div class="section-heading reveal"><div><div class="eyebrow">02 / КАК РАБОТАЕТ</div><h2>От фото<br><span>до заботы.</span></h2></div><p>Четыре простых шага — и растение под присмотром.</p></div>
+      <div class="steps">
+        <article class="step reveal"><div class="step-num">01</div><h3>Сфотографируй</h3><p>Наведи камеру на растение и сделай снимок.</p></article>
+        <article class="step reveal"><div class="step-num">02</div><h3>Узнай</h3><p>Получи результат распознавания и полезную информацию.</p></article>
+        <article class="step reveal"><div class="step-num">03</div><h3>Добавь</h3><p>Сохрани растение в личную коллекцию.</p></article>
+        <article class="step reveal"><div class="step-num">04</div><h3>Ухаживай</h3><p>Следи за расписанием и записывай уход.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="principles">
+      <div class="section-heading reveal"><div><div class="eyebrow">03 / В ЦИФРАХ</div><h2>Коротко<br><span>о главном.</span></h2></div><p>Что нужно знать о PhytoTick, прежде чем установить.</p></div>
+      <div class="principles">
+        <article class="principle reveal"><div class="p-big p-word">10+</div><h3>Android</h3><p>Работает на Android 10 (API 29) и новее.</p></article>
+        <article class="principle reveal"><div class="p-big">2</div><h3>внешних API</h3><p>Распознавание растений и справка по уходу.</p></article>
+        <article class="principle reveal"><div class="p-big">0</div><h3>ключей в APK</h3><p>Ключи внешних сервисов хранятся на сервере, а не в приложении.</p></article>
+        <article class="principle reveal"><div class="p-big p-word">v1.0</div><h3>первый релиз</h3><p>Публичная версия уже доступна на GitHub.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="tech">
+      <div class="section-heading reveal"><div><div class="eyebrow">04 / ТЕХНОЛОГИИ</div><h2>Что<br><span>под капотом.</span></h2></div><p>Android-клиент на Kotlin и собственный серверный API на Cloudflare Workers.</p></div>
+      <div class="chips-block reveal">
+        <div class="chips-title">ANDROID · BACKEND</div>
+        <div class="chip-rows">
+          <div class="chip-row"><div class="chip-group"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Dagger Hilt</span><span>Room</span><span>DataStore</span><span>CameraX</span><span>Retrofit</span></div></div>
+          <div class="chip-row reverse"><div class="chip-group"><span>TypeScript</span><span>Hono</span><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>Firebase Auth</span><span>Google ML Kit</span><span>Vitest</span><span>GitHub Actions</span></div></div>
+        </div>
+      </div>
+      <div class="under-hood">
+        <article class="hood-card reveal"><div class="layers"><i></i><i></i><i></i></div><div><span class="feature-number">КЛИЕНТ</span><h3>Clean Architecture + MVVM</h3><p>Presentation, Domain и Data — независимые слои, которые проще развивать и тестировать.</p></div></article>
+        <article class="hood-card reveal"><div class="layers mvvm"><i></i><i></i><i></i></div><div><span class="feature-number">СЕРВЕР</span><h3>Workers + D1</h3><p>Собственный API на Hono: пользователи, растения, записи и расписание ухода.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="roadmap">
+      <div class="section-heading reveal"><div><div class="eyebrow">05 / РАЗРАБОТКА</div><h2>Растём.<br><span>Как и растения.</span></h2></div><p>Проект начинался как учебная разработка и вырос в работающий MVP. Вот что дальше.</p></div>
+      <div class="roadmap">
+        <div class="roadmap-item reveal"><div class="roadmap-marker active-marker"></div><div class="roadmap-meta">СЕЙЧАС · v1.0.0</div><h3>Первый публичный релиз</h3><p>Приложение на Kotlin и Jetpack Compose: распознавание по фото, коллекция, рекомендации по уходу и вход через Firebase.</p><span class="status">Выпущено</span></div>
+        <div class="roadmap-item reveal"><div class="roadmap-marker"></div><div class="roadmap-meta">СЛЕДУЮЩИЙ ЭТАП</div><h3>Полная локализация и уход</h3><p>Полный перевод интерфейса, более качественный перевод описаний и расширенные возможности ухода за растениями.</p><span class="status status-progress">В планах</span></div>
+        <div class="roadmap-item reveal"><div class="roadmap-marker"></div><div class="roadmap-meta">ДАЛЬШЕ</div><h3>Скорость и надёжность</h3><p>Лучшая автономная работа, оптимизация производительности, R8, больше тестов и автоматическая сборка APK через GitHub Actions.</p><span class="status">В планах</span></div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="container download-inner reveal">
+        <div class="eyebrow"><span class="pulse-dot"></span> ДОСТУПНО · ANDROID 10+</div>
+        <h2>Скачай PhytoTick<br><span>и начни заботиться.</span></h2>
+        <p class="dl-lead">Первый публичный релиз уже на GitHub. Нажми кнопку — загрузка APK начнётся сразу.</p>
+        <div class="dl-actions">
+          <a class="button button-primary dl-btn dl-big" id="dlBtn" href="https://github.com/zZeer0xxce/PhytoTick/releases/latest" data-download><span class="dl-label">Скачать APK</span><span class="dl-ico">↓</span><i class="dl-bar"></i></a>
+          <a class="button button-ghost" href="https://github.com/zZeer0xxce/PhytoTick" target="_blank" rel="noopener">Репозиторий на GitHub ↗</a>
+        </div>
+        <div class="dl-info" id="dlInfo"><span data-rel-version>v1.0.0</span><i>·</i><span data-rel-size>APK</span><i>·</i><span data-rel-date>последний релиз</span></div>
+        <div class="dl-req"><div><b>Android 10+</b><small>API 29 и новее</small></div><div><b>Интернет</b><small>авторизация и работа с API</small></div><div><b>Камера</b><small>съёмка растений</small></div></div>
+        <ol class="install">
+          <li><b>1</b>Нажми «Скачать APK»</li><li><b>2</b>Открой файл на телефоне</li><li><b>3</b>Разреши установку из этого источника</li><li><b>4</b>Установи и запусти</li>
+        </ol>
+        <p class="dl-foot">APK подписан ключом разработчика. Разворачивать сервер для работы приложения не нужно. <a href="https://github.com/zZeer0xxce/PhytoTick/releases" target="_blank" rel="noopener">Все релизы ↗</a></p>
+      </div>
+    </section>
+
+    <section class="section container" id="faq">
+      <div class="section-heading reveal"><div><div class="eyebrow">ЕСТЬ ВОПРОСЫ?</div><h2>Всё по <span>полочкам.</span></h2></div><p>Коротко о самом важном.</p></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Безопасно ли ставить APK не из Google Play?<span>＋</span></summary><p>APK подписан ключом разработчика, а исходный код открыт на GitHub. Скачивай файл только со страницы релиза и при установке разреши этот источник на своём устройстве.</p></details>
+        <details class="faq-item"><summary>Нужно ли что-то настраивать или поднимать сервер?<span>＋</span></summary><p>Нет. Серверная часть уже работает, а ключи внешних сервисов хранятся на сервере — достаточно установить приложение и войти.</p></details>
+        <details class="faq-item"><summary>Насколько точно распознавание и рекомендации?<span>＋</span></summary><p>Распознавание идёт через Pl@ntNet, справка по уходу — через Perenual. Результаты могут содержать неточности, поэтому относись к ним как к подсказке.</p></details>
+        <details class="faq-item"><summary>Какие платформы поддерживаются?<span>＋</span></summary><p>Сейчас только Android 10 и новее. Интерфейс частично доступен на русском и английском языках.</p></details>
+        <details class="faq-item"><summary>Где посмотреть код и макеты?<span>＋</span></summary><p>Код, документация и история изменений — в репозитории на GitHub. Дизайн-система и прототип описаны в README проекта.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15z" fill="currentColor"/><path d="M5 19L13 11" stroke="#090d12" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>PHYTOTICK</span></a><p>Растения. Понимать — заботиться.</p><div class="footer-links"><a href="#features">Возможности</a><a href="#tech">Технологии</a><a href="#download">Скачать</a><a href="https://github.com/zZeer0xxce/PhytoTick" target="_blank" rel="noopener">GitHub</a><a href="https://myfkalka.ru" target="_blank" rel="noopener">Сайт разработчика</a></div></div>
+    <div class="footer-word" aria-hidden="true">PHYTOTICK</div>
+    <div class="container footer-bottom"><span>© 2026 PhytoTick · An independent project</span><a href="#top">Наверх ↑</a></div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script src="orbit.js"></script>
+  <script src="extras.js"></script>
+  <script src="download.js"></script>
+</body>
+</html>
